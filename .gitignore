@@ -19,3 +19,7 @@ build
 
 # Python bytecode from tools/*.py.
 __pycache__/
+
+# Coherence project identity and evidence belong to this checkout.
+/.coherence/project.toml
+/.coherence/runs/

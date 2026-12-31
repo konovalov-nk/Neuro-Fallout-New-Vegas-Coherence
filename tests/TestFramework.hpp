@@ -64,6 +64,10 @@ inline int RunAll(int argc, char **argv) {
       std::cerr << "  FAILED " << testCase.name << "\n";
     }
   }
+  if (ran == 0) {
+    std::cerr << "No tests matched filter: '" << filter << "'\n";
+    return 1;
+  }
   std::cout << ran << " test(s) run, " << failedCases << " failed\n";
   return failedCases == 0 ? 0 : 1;
 }

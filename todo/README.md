@@ -1,5 +1,7 @@
 # TODO
 
+[Browse these tasks and acceptance criteria in the Coherence TUI](../.coherence/README.md).
+
 One file per task, so each can be handed to an agent on its own. Status is in the first line of each file
 (`Status: open | in progress | to verify | archived`). A task lives in the folder that matches its state:
 
