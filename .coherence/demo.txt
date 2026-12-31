@@ -1,0 +1,34 @@
+ Specs   [↑↓] nav  [Enter] expand/open  [v] verify  [V] all  [p] project  [d] DB  [e] edit  [q] quit
+┌ Specs ─────────────────────────────────────────────────┐┌ Detail (preview) ────────────────────────────────────────────────────────────────────┐
+│▶ Product                                               ││┌ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Acceptance Criterion ━━━━━━━━━━━━━━━━━━━━━━━━━━━━┐     │
+│▼ System                                                ││┃  ID         │ AC-fnv-06-host-timer                                                  │
+│  ▶ 03-attack-object-aim  (2)                           ││┃  Spec ID    │ SPEC-fnv-06                                                           │
+│  ▼ 06-periodic-status  (3)                             ││┃  Slug       │ host-timer                                                            │
+│    [-]     done-when                                   ││┃  Title      │ First reminder, repeat interval and reset                             │
+│    [+]     host-timer                                  ││┃  Review     │ automated                                                             │
+│    [-]     in-game                                     ││┃  Risk       │ medium                                                                │
+│  ▶ 07-query-nearby-priority  (2)                       ││┃  Concerns   │                                                                       │
+│  ▶ 24-idle-poke-and-wakeup  (2)                        ││┃  Verify     │ [+] passed                                                            │
+│  ▶ 25-walker-stuck-recovery  (5)                       ││┣━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┨    │
+│  ▶ 26-walker-interaction-and-feedback  (4)             ││┃  Intent:                                                                            │
+│  ▶ 28-location-and-world-context  (3)                  ││┃  `Context::StatusReminder` triggers a silent `"## Status\n<status>"` reminder after │
+│  ▶ 29-player-status-and-damage-context  (2)            ││`kFirstInterval` (7 s) of an uninterrupted busy or blocked state and repeats every    │
+│  ▶ 31-menu-window-lifecycle-fixes  (3)                 ││`kRepeatInterval` (10 s) while the same status continues. `NotifyActivity()` resets   │
+│  ▶ 34-combat-engagement-fixes  (4)                     ││the elapsed timer without forgetting the active status so outgoing context (combat    │
+│  ▶ 35-quest-and-object-query-fixes  (2)                ││batches, subtitles, walker progress), action forces, and Neuro actions postpone       │
+│  ▶ 37-menu-executor-refactors  (1)                     ││redundant reminders; status changes or returning to an empty/idle status reset the    │
+│  ▶ 40-container-open-poke  (7)                         ││timer back to `kFirstInterval`.                                                       │
+│  ▶ 45-custom-navigation-grid  (2)                      ││┃                                                                                     │
+│  ▶ 48-raycast-path-detours  (5)                        ││┃  Host tests:                                                                        │
+│  ▶ 50-quest-route-interrupt-by-move-interact  (3)      ││┃  tests/StatusReminderTests.cpp                                                      │
+│  ▶ 54-long-range-navmesh-map  (3)                      ││┃  bash tools/test.sh 'status reminder:'                                              │
+│  ▶ 55-attack-approach-for-line-of-sight  (3)           ││┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛    │
+│  ▶ 56-aim-at-the-chest  (2)                            ││                                                                                      │
+│  ▶ 57-attack-hit-feedback  (5)                         ││                                                                                      │
+│  ▶ 58-cpp-main-menu-flow  (5)                          ││                                                                                      │
+│  ▶ 60-stop-quest-route-on-objective-change  (2)        ││                                                                                      │
+│  ▶ 61-quest-following-target-interaction  (2)          ││                                                                                      │
+│  ▶ 64-fix-tutorial-menu-closing  (3)                   ││                                                                                      │
+│▶ Foundation                                            ││                                                                                      │
+└────────────────────────────────────────────────────────┘└──────────────────────────────────────────────────────────────────────────────────────┘
+AC AC-fnv-06-host-timer: passed
